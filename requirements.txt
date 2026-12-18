@@ -1,0 +1,9 @@
+tensorflow
+numpy
+pandas
+matplotlib
+opencv-python
+rasterio
+scikit-learn
+kagglehub
+jupyter
