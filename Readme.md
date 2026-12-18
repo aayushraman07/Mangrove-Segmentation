@@ -1,38 +1,39 @@
-# Mangrove Segmentation v6 — Sentinel-2 Remote Sensing
+# Mangrove Segmentation v6
 
-**Production-grade semantic segmentation pipeline for mangrove ecosystems using Sentinel-2 multispectral imagery.**
+An experimental research project for semantic segmentation of mangroves from Sentinel-2 imagery. The repository contains a training notebook, saved model artifacts, preview images, and an unfinished command-line inference scaffold.
 
-Trained on **Kaggle T4×2 (30GB VRAM)** with TensorFlow + mixed precision. Optimized for research and real-world conservation monitoring.
+## Project status
 
----
+The notebook and its saved artifacts document the v6 experiment. The scripts under `src/` are **not a complete inference application**: `src/config.py`, `src/inference.py`, and `src/utils.py` are empty, while `src/infer.py` still contains placeholder satellite and video paths. The advertised CLI therefore cannot currently run end to end. Treat the notebook and recorded artifacts as the available reference until those modules are implemented and checked.
 
-## 📊 Training Results
+## Repository contents
 
-![Training History](training_history.png)
+- `mangrove_segmentation_v6.ipynb`: experiment notebook
+- `training_log.csv` and `training_history.png`: recorded training history
+- `predictions_preview.png`: visual preview from the experiment
+- `mangrove_v6.keras`: model artifact tracked with Git LFS
+- `mangrove_v6_norm_stats.npz`: normalization artifact tracked with Git LFS
+- `src/`: incomplete inference scaffold
 
-![Predictions Preview](predictions_preview.png)
+## Environment
 
----
-
-## 📥 Model Download (Important)
-
-The trained model is **~172 MB**, so it is available via **GitHub Releases**:
-
-### → **[Download Latest Release](https://github.com/aayushraman07/mangrove-segmentation/releases)**
-
-**Files to download:**
-- `mangrove_v6.keras` (main model)
-- `mangrove_v6_norm_stats.npz` (normalization statistics)
-
-**After downloading**, place both files in the **project root folder**.
-
----
-
-## 🚀 Quick Start - Inference
+Install Git LFS before cloning so the model files are downloaded as real artifacts rather than pointer files:
 
 ```bash
-# 1. Drone Photo
-python infer.py --input path/to/your/drone.jpg --mode drone --threshold 0.5
+git lfs install
+git clone https://github.com/aayushraman07/Mangrove-Segmentation.git
+cd Mangrove-Segmentation
+git lfs pull
+```
 
-# 2. Drone Video (with temporal smoothing)
-python infer.py --input path/to/your/video.mp4 --mode video --every-n 5 --threshold 0.5
+The notebook dependencies are listed in `requirements.txt`:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Open the notebook in Jupyter and run its cells in order. Dataset access may require Kaggle credentials. The notebook’s recorded metrics describe that run; use a separate held-out test set and document its provenance before presenting them as generalization results.
+
+## Contributions
+
+Before using the inference scaffold, implement and validate the missing configuration, preprocessing, tiling, and output-writing code. Update this README with supported input formats and a working command only after that path has been exercised.
